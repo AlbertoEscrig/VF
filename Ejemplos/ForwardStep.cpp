@@ -89,7 +89,7 @@ for (double t = Δt; t < tFin + Δt; t += Δt)
     TSistema const pEc =
       (+p) / (R * T) / Δt + div((U / (R * T)) * p) - div((ρ / UEc.aP) * grad(p))
       ==
-      pOld / (R * TOld) / Δt - div(ρ * U);
+      pOld / (R * TOld) / Δt;
 
     solve(pEc, p);
 

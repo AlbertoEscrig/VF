@@ -23,6 +23,8 @@ constexpr double μ    = 1e-3,    // Pa s
                  ρRef = 1e3,     // kg / m³
                  ψ    = 4.54e-7; // s² / m²
 
+constexpr double ρ0 = ρRef - ψ * pRef;
+
 constexpr double Δt      = 0.1e-6,
                  ΔtWrite =  10e-6,
                  tFin    = 250e-6;
@@ -58,7 +60,7 @@ for (double t = Δt; t < tFin + Δt; t += Δt)
     {
 // ------------------------------------------------------------------------------- Campos calculados
 
-    TCampo const ρ = ρRef + ψ * (p - pRef);
+    TCampo const ρ = ρ0 + ψ * p;
 
 // ---------------------------------------------------------------------------------- Momento lineal
 
@@ -74,7 +76,7 @@ for (double t = Δt; t < tFin + Δt; t += Δt)
     U = TCampo((UEc.b + grad(p) - UEc.ΣaN(U)) / UEc.aP);
 
     TSistema const pEc =
-      ψ * (+p) / Δt + ψ * div(U * p) - div((ρ / UEc.aP) * grad(p)) == ψ * pOld / Δt - div(ρ * U);
+      ψ * (+p) / Δt + ψ * div(U * p) - div((ρ / UEc.aP) * grad(p)) == ψ * pOld / Δt - ρ0 * div(U);
 
     solve(pEc, p);
 

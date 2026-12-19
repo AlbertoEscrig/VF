@@ -11,6 +11,7 @@ import std;
 
 using namespace VF;
 using namespace std;
+using std::numbers::sqrt2;
 
 // -------------------------------------------------------------------------------------- Constantes
 
@@ -49,8 +50,8 @@ for (double t = Δt; t < tFin + Δt; t += Δt)
   {
 // ------------------------------------------------------------------------------- Campos calculados
 
-  TCampo const νt = Cs * Cs * TMalla2D::V() * sqrt(2.0) * mag(grad(U) + gradT(U)); // 2D
-  //TCampo const νt = pow<2u>(Cs * cbrt(TMalla3D::V())) * sqrt(2.0) * mag(grad(U) + gradT(U)); // 3D
+  TCampo const νt = Cs * Cs * TMalla2D::V() * mag(grad(U) + gradT(U)) / sqrt2; // 2D
+  //TCampo const νt = pow<2u>(Cs * cbrt(TMalla3D::V())) * mag(grad(U) + gradT(U)) / sqrt2; // 3D
 
   TCampo const gradp = grad(p);
 
