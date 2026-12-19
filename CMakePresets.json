@@ -1,0 +1,24 @@
+{
+"version": 8,
+"configurePresets":
+  [
+    {
+    "name": "default",
+    "generator": "Ninja",
+    "binaryDir": "${sourceDir}/build",
+    "cacheVariables":
+      {
+      "CMAKE_BUILD_TYPE": "Release",
+      "CMAKE_CXX_EXTENSIONS": false,
+      "CMAKE_CXX_FLAGS": "-Wall -Wextra -pedantic -march=native"
+      }
+    }
+  ],
+"buildPresets":
+  [
+    {
+    "name": "default",
+    "configurePreset": "default"
+    }
+  ]
+}
